@@ -1,0 +1,83 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+group = 'io.datahub.examples'
+version = '1.0.0'
+sourceCompatibility = '11'
+targetCompatibility = '11'
+
+repositories {
+    mavenCentral()
+    maven { url 'https://repo1.maven.org/maven2' }
+}
+
+dependencies {
+    // DataHub Java SDK V2 client
+    implementation 'io.acryl:datahub-client:0.14.1'
+
+    // Logging
+    implementation 'org.slf4j:slf4j-api:2.0.9'
+    implementation 'ch.qos.logback:logback-classic:1.4.14'
+
+    // CLI argument parsing
+    implementation 'commons-cli:commons-cli:1.6.0'
+
+    // Testing
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.1'
+    testImplementation 'org.mockito:mockito-core:5.8.0'
+}
+
+application {
+    mainClass = 'io.datahub.examples.QuickStartExample'
+}
+
+// Allow running individual examples via Gradle tasks
+tasks.register('runQuickStart', JavaExec) {
+    group = 'examples'
+    description = 'Run the quick start example'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'io.datahub.examples.QuickStartExample'
+    systemProperties = System.properties.subMap(['datahub.server', 'datahub.token'])
+}
+
+tasks.register('runEntityCrud', JavaExec) {
+    group = 'examples'
+    description = 'Run the full entity CRUD example'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'io.datahub.examples.EntityCrudExample'
+    systemProperties = System.properties.subMap(['datahub.server', 'datahub.token'])
+}
+
+tasks.register('runMetadataEnrichment', JavaExec) {
+    group = 'examples'
+    description = 'Run the metadata enrichment example'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'io.datahub.examples.MetadataEnrichmentExample'
+    systemProperties = System.properties.subMap(['datahub.server', 'datahub.token'])
+}
+
+tasks.register('runReadModify', JavaExec) {
+    group = 'examples'
+    description = 'Run the read-modify-write example'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'io.datahub.examples.ReadModifyExample'
+    systemProperties = System.properties.subMap(['datahub.server', 'datahub.token'])
+}
+
+test {
+    useJUnitPlatform()
+}
+
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+}
+
+jar {
+    manifest {
+        attributes(
+            'Main-Class': 'io.datahub.examples.QuickStartExample'
+        )
+    }
+}

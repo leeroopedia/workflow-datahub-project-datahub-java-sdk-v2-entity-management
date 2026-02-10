@@ -1,0 +1,35 @@
+# DataHub Java SDK V2 Configuration
+#
+# These settings control how the SDK connects to your DataHub instance.
+# Override via environment variables or system properties.
+
+datahub:
+  # DataHub GMS server URL
+  server: "http://localhost:8080"
+
+  # Personal Access Token for authentication
+  # Leave empty for local development without auth
+  token: ""
+
+  # Request timeout in milliseconds (default: 10000)
+  timeout_ms: 10000
+
+  # Maximum number of retries on transient failures (default: 3)
+  max_retries: 3
+
+  # Emit mode for write operations:
+  #   SYNC_WAIT     - Wait for full acknowledgment from all stores
+  #   SYNC_PRIMARY  - Wait for primary store only
+  #   ASYNC         - Fire and forget
+  emit_mode: "SYNC_WAIT"
+
+  # Disable SSL verification (not recommended for production)
+  disable_ssl_verification: false
+
+# Example-specific settings
+examples:
+  # Default platform for dataset examples
+  default_platform: "snowflake"
+
+  # Default environment
+  default_env: "PROD"
